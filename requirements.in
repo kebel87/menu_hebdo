@@ -1,0 +1,8 @@
+# Dependances DIRECTES (sans version) : source de verite humaine.
+# requirements.txt en est la resolution complete et epinglee (voir son en-tete pour regenerer).
+# Regenerer : uv pip compile requirements.in --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --annotation-style=line -o requirements.txt
+# (ajouter --upgrade-package NOM pour monter un paquet ; les PR Dependabot editent requirements.txt directement).
+fastapi
+uvicorn[standard]
+pywebpush
+httpx
