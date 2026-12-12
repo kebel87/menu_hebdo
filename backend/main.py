@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 import logging
 import os
 import threading
@@ -99,7 +100,13 @@ from .notifications import (
     start_notification_worker,
 )
 
-app = FastAPI(title="Menu hebdomadaire", version="0.1.0")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    startup()
+    yield
+
+
+app = FastAPI(title="Menu hebdomadaire", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -112,7 +119,6 @@ app.add_middleware(
 _FRONTEND_DIST = os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
 
 
-@app.on_event("startup")
 def startup() -> None:
     if not ACCESS_CONTROL_PATH.exists():
         logger.error(
