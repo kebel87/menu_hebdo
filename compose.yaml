@@ -62,6 +62,9 @@ services:
       BACKUP_RCLONE_DEST: "${BACKUP_RCLONE_DEST:-gdrive-crypt:,b2-crypt:}"
       RCLONE_CONFIG: "${RCLONE_CONFIG:-/config/rclone/rclone.conf}"
       FLEET_SERVICE_API_KEY: "${FLEET_SERVICE_API_KEY:-}"
+      # MCP intégré (/mcp utilisateur, /mcp-admin admin) : clés vides = points d'entrée désactivés (404).
+      MCP_USER_KEY: "${MCP_USER_KEY:-}"
+      MCP_ADMIN_KEY: "${MCP_ADMIN_KEY:-}"
     volumes:
       - ./data:/app/data
       - ./rclone:/config/rclone

@@ -15,6 +15,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .health import readiness
+from .mcp_server import McpMiddleware, hub
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -103,11 +104,13 @@ from .notifications import (
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     startup()
-    yield
+    async with hub:
+        yield
 
 
 app = FastAPI(title="Menu hebdomadaire", version="0.1.0", lifespan=lifespan)
 
+app.add_middleware(McpMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
