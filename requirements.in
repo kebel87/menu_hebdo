@@ -6,4 +6,4 @@ fastapi
 uvicorn[standard]
 pywebpush
 httpx
-mcp<2   # serveur MCP intégré (backend/mcp_server.py) ; API FastMCP 1.x, la 2.x renomme tout
+mcp<3   # serveur MCP intégré (backend/mcp_server.py) ; API FastMCP 1.x, la 2.x renomme tout
